@@ -15,7 +15,37 @@ export default defineConfig({
             include: /\.(j|t)sx?$/,
         }),
         tailwindcss(),
-        VitePWA()
+        VitePWA({
+            // Laravel sirve los recursos compilados desde /build, pero el
+            // service worker debe estar en la raíz pública para controlar '/'.
+            outDir: 'public',
+            buildBase: '/',
+            base: '/',
+            scope: '/',
+            injectRegister: false,
+            registerType: 'autoUpdate',
+            includeAssets: ['favicon.svg'],
+            manifest: {
+                name: 'Mi Bar',
+                short_name: 'Mi Bar',
+                description: 'Aplicación de Mi Bar',
+                theme_color: '#1F2937',
+                background_color: '#1F2937',
+                display: 'standalone',
+                start_url: '/',
+                icons: [
+                    {
+                        src: '/favicon.svg',
+                        sizes: 'any',
+                        type: 'image/svg+xml',
+                        purpose: 'any',
+                    },
+                ],
+            },
+            workbox: {
+                globPatterns: ['build/**/*.{js,css}'],
+            },
+        }),
     ],
     resolve: {
         alias: {

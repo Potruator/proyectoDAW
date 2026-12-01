@@ -1,9 +1,11 @@
 import './bootstrap';
 import '../css/app.css';
-
+import { registerSW } from 'virtual:pwa-register';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
 import MainLayout from './Layouts/MainLayout';
+
+registerSW({ immediate: true });
 
 createInertiaApp({
     title: (title) => `${title} - Mi Bar`,
