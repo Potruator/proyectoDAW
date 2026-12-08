@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f2937">
+    <title>Sin conexión al servicio · Mi Bar</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+            background: #111827;
+            color: white;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main {
+            width: min(100%, 28rem);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background: #1f2937;
+        }
+        h1 { margin: 0; font-size: 1.25rem; }
+        p { margin: .5rem 0 1.25rem; color: #e5e7eb; }
+        button {
+            width: 100%;
+            min-height: 44px;
+            border: 0;
+            border-radius: .5rem;
+            background: #fbbf24;
+            color: #030712;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Sin conexión al servicio</h1>
+        <p>Comprueba tu conexión a Internet y vuelve a intentarlo.</p>
+        <button type="button" id="retry">Reintentar conexión</button>
+    </main>
+    <script>
+        document.querySelector('#retry').addEventListener('click', () => location.reload());
+    </script>
+</body>
+</html>
