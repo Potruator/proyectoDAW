@@ -42,3 +42,12 @@ npm install
 
 # Copiar el archivo de entorno
 cp .env.example .env
+```
+
+### Probar la extracción de facturas desde el móvil
+
+1. Ejecuta FastAPI en el equipo que ejecuta Laravel. Por defecto, Laravel se conecta a `http://127.0.0.1:8000`. Si FastAPI usa otra dirección, define `INVOICE_API_URL` en el `.env` de Laravel con la URL base.
+2. Ejecuta `npm run build` y luego `php artisan serve --host=0.0.0.0 --port=8001`. Desde un móvil en la misma red, abre `http://IP_DEL_EQUIPO:8001/app/admin/invoices/extract` e inicia sesión como administrador.
+3. En **Facturas**, pulsa **Hacer foto** o **Elegir imagen**. Revisa la vista previa y pulsa **Extraer datos**.
+
+Laravel envía la imagen como `multipart/form-data`, en el campo `file`, a `POST /api/v1/invoices/extract`. El resultado se muestra en pantalla. El flujo usa la foto temporalmente durante la prueba.

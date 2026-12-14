@@ -14,6 +14,7 @@ use App\Http\Controllers\Web\RegisterController;
 use App\Http\Controllers\Web\Admin\AdminDashboardController;
 use App\Http\Controllers\Web\Admin\AdminOfferController;
 use App\Http\Controllers\Web\Admin\AdminEventController;
+use App\Http\Controllers\Web\Admin\AdminInvoiceExtractionController;
 use App\Http\Controllers\Web\Admin\AdminUserController;
 use App\Http\Controllers\Web\Admin\AdminProductController;
 // STAFF
@@ -112,6 +113,9 @@ Route::middleware(['auth'])->prefix('app')->group(function() {
         Route::resource('users', AdminUserController::class);
         Route::resource('events', AdminEventController::class);
         Route::resource('products', AdminProductController::class);
+
+        Route::get('/invoices/extract', [AdminInvoiceExtractionController::class, 'create'])->name('invoices.extract');
+        Route::post('/invoices/extract', [AdminInvoiceExtractionController::class, 'store'])->name('invoices.extract.store');
 
         // Escanear
         Route::get('/scan', [RedemptionController::class, 'scan'])->name('admin.scan');

@@ -167,6 +167,23 @@ export default function AppLayout({ children }) {
                             </Link>
 
                             <Link
+                                href='/app/admin/invoices/extract'
+                                aria-label='Probar extracción de facturas'
+                                className={`flex items-center rounded-lg transition-colors ${
+                                    sidebarOpen ? 'px-4 py-3 space-x-3' : 'justify-center p-3'
+                                } ${
+                                    currentUrl.startsWith('/app/admin/invoices')
+                                        ? 'bg-amber-500 text-gray-900'
+                                        : 'text-gray-300 hover:bg-gray-800 hover:text-white active:bg-gray-800 active:text-white'
+                                }`}
+                            >
+                                <svg aria-hidden='true' className='w-6 h-6 shrink-0' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                                    <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6' />
+                                </svg>
+                                {sidebarOpen && <span>Facturas</span>}
+                            </Link>
+
+                            <Link
                                 href='/app/admin/events'
                                 className={`flex items-center rounded-lg transition-colors ${
                                     sidebarOpen ? 'px-4 py-3 space-x-3' : 'justify-center p-3'

@@ -22,6 +22,10 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    'invoice_extraction' => [
+        'url' => env('INVOICE_API_URL', 'https://codex-facturas.onrender.com')// 'http://127.0.0.1:8000'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
